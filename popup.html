@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Summarizer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📄 Page Summarizer</h1>
+    </header>
+
+    <!-- API Key Section -->
+    <section id="api-section" class="section">
+      <div class="api-header">
+        <span class="label">OpenAI API Key</span>
+        <button id="toggle-key-btn" class="btn-link">Change</button>
+      </div>
+      <div id="api-input-group" class="input-group hidden">
+        <input 
+          type="password" 
+          id="api-key-input" 
+          placeholder="sk-..."
+          autocomplete="off"
+        >
+        <button id="save-key-btn" class="btn btn-small">Save</button>
+      </div>
+      <div id="api-status" class="status"></div>
+    </section>
+
+    <!-- Summarize Section -->
+    <section id="summarize-section" class="section">
+      <button id="summarize-btn" class="btn btn-primary btn-full" disabled>
+        <span class="btn-text">Summarize This Page</span>
+        <span class="btn-loading hidden">
+          <span class="spinner"></span>
+          Summarizing...
+        </span>
+      </button>
+    </section>
+
+    <!-- Error Display -->
+    <section id="error-section" class="section hidden">
+      <div class="error-box" id="error-content"></div>
+    </section>
+
+    <footer>
+      <p>Powered by OpenAI GPT-4o-mini</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
